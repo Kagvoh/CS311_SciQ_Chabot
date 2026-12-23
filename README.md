@@ -150,11 +150,21 @@ Truy cập ứng dụng tại `http://<IP-hoặc-domain-server>` (Nginx tự đ�
 
 ## 5. Chạy thử cục bộ (Development)
 
+**Yêu cầu môi trường (chạy cục bộ):**
+- **Python 3.11** ([tải tại python.org](https://www.python.org/downloads/)) — khuyến nghị `3.11.x` (đồng bộ với Docker); tránh bản `< 3.10` hoặc `3.13+` dễ lỗi khi cài `torch`, `sentencepiece`, `psycopg2-binary`.
+- **Node.js 18+** / **20 LTS** ([tải tại nodejs.org](https://nodejs.org/)) — để chạy Next.js 14.
+
+Kiểm tra nhanh phiên bản trước khi cài:
+```bash
+python --version
+node --version
+```
+
 > **Lưu ý:** Môi trường ảo `.venv` được đặt ở **thư mục gốc của project** để tránh lỗi giới hạn độ dài đường dẫn (260 ký tự) của Windows khi cài PyTorch, và `HF_HOME=../.hf_cache` trong `backend/.env` giữ toàn bộ mô hình HuggingFace ngay trong thư mục `.hf_cache/` của project.
 
 **Cài đặt môi trường Backend (chạy tại thư mục gốc project):**
 ```bash
-python -m venv .venv
+python -m venv .venv   # trên Windows nếu có nhiều bản Python: py -3.11 -m venv .venv
 .venv\Scripts\python -m pip install -r backend\requirements.txt
 ```
 
